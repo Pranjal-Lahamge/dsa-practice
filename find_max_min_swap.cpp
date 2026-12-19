@@ -1,23 +1,26 @@
 #include <iostream>
-#include <utility> // For swap()
 using namespace std;
 
 void swapMaxMin(int arr[], int n) {
-    if (n <= 1) return; // Nothing to swap if array has 0 or 1 element
+   
 
     int maxIndex = 0;
     int minIndex = 0;
+    int max=arr[0];
+    int min=999999;
 
     // Find the positions (indices) of max and min
     for (int i = 1; i < n; i++) {
-        if (arr[i] > arr[maxIndex]) {
+        if (arr[i] > max) {
             maxIndex = i;
+            max=arr[i];
         }
-        if (arr[i] < arr[minIndex]) {
+        if (arr[i] < min) {
             minIndex = i;
+            min=arr[i];
         }
     }
-
+cout<<min<<" "<<max<<endl;
     // Swap the elements inside the array using their indices
     swap(arr[maxIndex], arr[minIndex]);
 }
